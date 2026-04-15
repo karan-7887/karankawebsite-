@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicles — VoltDrive Electric Fleet</title>
+  <meta name="description" content="Browse the complete VoltDrive electric vehicle lineup. Filter by type, price, and range. Compare models side by side." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='16' fill='%230ea5e9'/><path d='M22 10L14 20h6l-2 8 8-12h-6l2-6z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"><div class="loader-spinner"></div></div>
+
+  <div id="navbarRoot"></div>
+
+  <main class="page-content" style="padding-top: calc(var(--nav-height) + var(--sp-8));">
+
+    <section class="section" style="padding-top: var(--sp-8);">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="overline">Our Fleet</div>
+          <h1 style="font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));">Electric Vehicles</h1>
+          <p>Discover the perfect electric vehicle for your lifestyle. Filter, compare, and find your dream ride.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar reveal" id="filtersBar" role="search" aria-label="Filter vehicles">
+          <div class="filter-group">
+            <label for="filterType">Type:</label>
+            <select id="filterType" class="filter-select" aria-label="Filter by vehicle type">
+              <option value="">All Types</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Sports">Sports</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Van">Van</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterPrice">Price:</label>
+            <select id="filterPrice" class="filter-select" aria-label="Filter by price range">
+              <option value="">Any Price</option>
+              <option value="0-40000">Under $40k</option>
+              <option value="40000-60000">$40k - $60k</option>
+              <option value="60000-100000">$60k - $100k</option>
+              <option value="100000-999999">$100k+</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterRange">Range:</label>
+            <select id="filterRange" class="filter-select" aria-label="Filter by range">
+              <option value="">Any Range</option>
+              <option value="300">300+ km</option>
+              <option value="400">400+ km</option>
+              <option value="500">500+ km</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterSort">Sort:</label>
+            <select id="filterSort" class="filter-select" aria-label="Sort vehicles">
+              <option value="name-asc">Name A-Z</option>
+              <option value="name-desc">Name Z-A</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="range-desc">Range: Highest</option>
+              <option value="rating-desc">Rating: Highest</option>
+            </select>
+          </div>
+          <input type="text" id="filterSearch" class="filter-search" placeholder="🔍 Search vehicles..." aria-label="Search vehicles" />
+        </div>
+
+        <!-- Results count -->
+        <p id="resultsCount" class="reveal" style="font-size: var(--fs-sm); color: var(--clr-text-muted); margin-bottom: var(--sp-6);"></p>
+
+        <!-- Vehicle Grid -->
+        <div class="vehicles-grid" id="vehiclesGrid">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyState" style="display:none;" class="favorites-empty">
+          <div class="empty-icon">🔍</div>
+          <h2>No vehicles found</h2>
+          <p>Try adjusting your filters or search term.</p>
+          <button class="btn btn-primary" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerRoot"></div>
+  <div id="backToTopRoot"></div>
+  <div id="compareBarRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbarRoot').innerHTML = renderNavbar('vehicles');
+    document.getElementById('footerRoot').innerHTML = renderFooter();
+    document.getElementById('backToTopRoot').innerHTML = renderBackToTop();
+    document.getElementById('compareBarRoot').innerHTML = renderCompareBar();
+
+    let allVehicles = [];
+
+    // ─── Init ───
+    async function initVehiclesPage() {
+      allVehicles = await fetchVehicles();
+      vehiclesData = allVehicles;
+
+      // Apply URL params if any
+      const urlType = getUrlParam('type');
+      if (urlType) {
+        document.getElementById('filterType').value = urlType;
+      }
+
+      // Add filter listeners
+      ['filterType', 'filterPrice', 'filterRange', 'filterSort'].forEach(id => {
+        document.getElementById(id).addEventListener('change', applyFilters);
+      });
+      document.getElementById('filterSearch').addEventListener('input', debounce(applyFilters, 200));
+
+      applyFilters();
+      updateCompareBarItems();
+    }
+
+    function applyFilters() {
+      const type = document.getElementById('filterType').value;
+      const priceRange = document.getElementById('filterPrice').value;
+      const minRange = document.getElementById('filterRange').value;
+      const sort = document.getElementById('filterSort').value;
+      const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+      let filtered = [...allVehicles];
+
+      // Filter by type
+      if (type) {
+        filtered = filtered.filter(v => v.type === type);
+      }
+
+      // Filter by price
+      if (priceRange) {
+        const [min, max] = priceRange.split('-').map(Number);
+        filtered = filtered.filter(v => v.price >= min && v.price <= max);
+      }
+
+      // Filter by range
+      if (minRange) {
+        filtered = filtered.filter(v => v.specs.range >= parseInt(minRange));
+      }
+
+      // Search
+      if (search) {
+        filtered = filtered.filter(v =>
+          v.name.toLowerCase().includes(search) ||
+          v.brand.toLowerCase().includes(search) ||
+          v.type.toLowerCase().includes(search) ||
+          v.description.toLowerCase().includes(search)
+        );
+      }
+
+      // Sort
+      const [key, dir] = sort.split('-');
+      filtered.sort((a, b) => {
+        let valA, valB;
+        switch (key) {
+          case 'name': valA = a.name; valB = b.name; break;
+          case 'price': valA = a.price; valB = b.price; break;
+          case 'range': valA = a.specs.range; valB = b.specs.range; break;
+          case 'rating': valA = a.rating; valB = b.rating; break;
+          default: valA = a.name; valB = b.name;
+        }
+        if (typeof valA === 'string') {
+          return dir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return dir === 'asc' ? valA - valB : valB - valA;
+      });
+
+      renderVehicles(filtered);
+    }
+
+    function renderVehicles(vehicles) {
+      const grid = document.getElementById('vehiclesGrid');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('resultsCount');
+
+      if (vehicles.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = '';
+        count.textContent = '';
+      } else {
+        empty.style.display = 'none';
+        count.textContent = `Showing ${vehicles.length} vehicle${vehicles.length !== 1 ? 's' : ''}`;
+        grid.innerHTML = vehicles.map(v => renderVehicleCard(v, { showCompare: true })).join('');
+      }
+      ScrollReveal.init();
+    }
+
+    function refreshVehicleCards() {
+      applyFilters();
+      updateCompareBarItems();
+    }
+
+    function resetFilters() {
+      document.getElementById('filterType').value = '';
+      document.getElementById('filterPrice').value = '';
+      document.getElementById('filterRange').value = '';
+      document.getElementById('filterSort').value = 'name-asc';
+      document.getElementById('filterSearch').value = '';
+      applyFilters();
+    }
+
+    // Debounce helper
+    function debounce(fn, delay) {
+      let timeout;
+      return (...args) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => fn(...args), delay);
+      };
+    }
+
+    initVehiclesPage();
+
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('pageLoader').classList.add('fade-out'), 300);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details — VoltDrive</title>
+  <meta name="description" content="Explore detailed specifications, gallery, and pricing for VoltDrive electric vehicles. Book a test drive today." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='16' fill='%230ea5e9'/><path d='M22 10L14 20h6l-2 8 8-12h-6l2-6z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"><div class="loader-spinner"></div></div>
+  <div id="navbarRoot"></div>
+
+  <main class="page-content">
+    <section class="detail-hero">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="detail-breadcrumb reveal" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="vehicles.html">Vehicles</a>
+          <span>/</span>
+          <span id="breadcrumbName">Loading...</span>
+        </nav>
+
+        <div class="detail-layout">
+          <!-- Gallery -->
+          <div class="detail-gallery reveal">
+            <div class="main-image" id="mainImage">
+              <img src="" alt="" id="mainImg" />
+            </div>
+            <div class="detail-thumbnails" id="thumbnails"></div>
+          </div>
+
+          <!-- Info -->
+          <div class="detail-info reveal">
+            <span class="vehicle-type-badge" id="detailType"></span>
+            <h1 id="detailName"></h1>
+            <div class="detail-rating" id="detailRating"></div>
+            <p class="detail-description" id="detailDesc"></p>
+
+            <div class="detail-price-block">
+              <div class="price-from">Starting from</div>
+              <div class="price-value" id="detailPrice"></div>
+            </div>
+
+            <!-- Variants -->
+            <div class="variant-selector" id="variantSelector"></div>
+
+            <div class="detail-actions">
+              <button class="btn btn-primary btn-lg" id="testDriveBtn">🚗 Book Test Drive</button>
+              <button class="btn btn-secondary btn-lg" id="favDetailBtn">🤍 Favorite</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs-section" id="specsSection" aria-label="Vehicle specifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="overline">Specifications</div>
+          <h2>Performance & Details</h2>
+        </div>
+
+        <div class="specs-grid reveal" id="specsGrid"></div>
+
+        <div class="section-header reveal" style="margin-top: var(--sp-12);">
+          <div class="overline">Included</div>
+          <h2>Key Features</h2>
+        </div>
+
+        <div class="features-list reveal" id="featuresList"></div>
+      </div>
+    </section>
+
+    <!-- CO₂ Impact -->
+    <section class="stats-section" id="co2Section" aria-label="Environmental impact">
+      <div class="container" style="text-align: center;">
+        <div class="section-header reveal" style="margin-bottom: var(--sp-8);">
+          <div class="overline" style="color: var(--clr-primary-light);">Environmental Impact</div>
+          <h2 style="color: #fff;">Drive Clean, Live Green</h2>
+        </div>
+        <div class="stats-grid" style="max-width: 600px; margin: 0 auto; grid-template-columns: repeat(2, 1fr);">
+          <div class="stat-block reveal">
+            <div class="stat-number" id="co2Stat">0</div>
+            <div class="stat-label">kg CO₂ Saved Per Year</div>
+          </div>
+          <div class="stat-block reveal reveal-delay-1">
+            <div class="stat-number" id="treeStat">0</div>
+            <div class="stat-label">Equivalent Trees Planted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerRoot"></div>
+  <div id="backToTopRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbarRoot').innerHTML = renderNavbar('vehicles');
+    document.getElementById('footerRoot').innerHTML = renderFooter();
+    document.getElementById('backToTopRoot').innerHTML = renderBackToTop();
+
+    let currentVehicle = null;
+    let selectedVariantIndex = 0;
+
+    async function initDetailPage() {
+      const vehicleId = getUrlParam('id');
+      if (!vehicleId) {
+        window.location.href = 'vehicles.html';
+        return;
+      }
+
+      const vehicles = await fetchVehicles();
+      vehiclesData = vehicles;
+      currentVehicle = vehicles.find(v => v.id === vehicleId);
+
+      if (!currentVehicle) {
+        Toast.show('Vehicle not found', 'error');
+        setTimeout(() => window.location.href = 'vehicles.html', 1500);
+        return;
+      }
+
+      // Update page title
+      document.title = `${currentVehicle.name} — VoltDrive`;
+      document.querySelector('meta[name="description"]').content =
+        `${currentVehicle.description} Starting at ${formatPrice(currentVehicle.price)}.`;
+
+      // Breadcrumb
+      document.getElementById('breadcrumbName').textContent = currentVehicle.name;
+
+      // Gallery
+      const mainImg = document.getElementById('mainImg');
+      mainImg.src = currentVehicle.gallery[0];
+      mainImg.alt = currentVehicle.name;
+
+      const thumbs = document.getElementById('thumbnails');
+      thumbs.innerHTML = currentVehicle.gallery.map((img, i) => `
+        <div class="thumb ${i === 0 ? 'active' : ''}" onclick="switchImage(${i}, this)">
+          <img src="${img}" alt="${currentVehicle.name} view ${i + 1}" loading="lazy" />
+        </div>
+      `).join('');
+
+      // Info
+      document.getElementById('detailType').textContent = `${currentVehicle.type} · ${currentVehicle.year}`;
+      document.getElementById('detailName').textContent = currentVehicle.name;
+      document.getElementById('detailRating').innerHTML = `⭐ ${currentVehicle.rating} <span style="color: var(--clr-text-muted); font-weight: 400;"> / 5.0</span>`;
+      document.getElementById('detailDesc').textContent = currentVehicle.description;
+      document.getElementById('detailPrice').textContent = formatPrice(currentVehicle.price);
+
+      // Variants
+      const variantSelector = document.getElementById('variantSelector');
+      variantSelector.innerHTML = currentVehicle.variants.map((v, i) => `
+        <div class="variant-option ${i === 0 ? 'active' : ''}" onclick="selectVariant(${i})" role="button" tabindex="0" 
+             aria-label="${v.name} variant, ${formatPrice(v.price)}">
+          <div>
+            <div class="variant-name">${v.name}</div>
+            <div class="variant-range">Range: ${v.range} km</div>
+          </div>
+          <div class="variant-price">${formatPrice(v.price)}</div>
+        </div>
+      `).join('');
+
+      // Favorite button
+      updateFavButton();
+      document.getElementById('favDetailBtn').addEventListener('click', () => {
+        Favorites.toggle(currentVehicle.id);
+        updateFavButton();
+      });
+
+      // Test drive button
+      document.getElementById('testDriveBtn').addEventListener('click', () => {
+        openTestDriveModal(currentVehicle.name);
+      });
+
+      // Specs grid
+      const specs = currentVehicle.specs;
+      const specIcons = {
+        range: '⚡', battery: '🔋', charging: '🔌', topSpeed: '💨',
+        acceleration: '🏎️', motor: '⚙️', seats: '💺', cargo: '📦'
+      };
+      const specLabels = {
+        range: 'Range', battery: 'Battery', charging: 'Fast Charge',
+        topSpeed: 'Top Speed', acceleration: '0-100 km/h',
+        motor: 'Drivetrain', seats: 'Seats', cargo: 'Cargo'
+      };
+
+      document.getElementById('specsGrid').innerHTML = Object.entries(specs).map(([key, val]) => `
+        <div class="spec-card">
+          <div class="spec-icon">${specIcons[key] || '📊'}</div>
+          <div class="spec-value">${typeof val === 'number' ? val + (key === 'range' || key === 'topSpeed' ? ' km' + (key === 'topSpeed' ? '/h' : '') : '') : val}</div>
+          <div class="spec-label">${specLabels[key] || key}</div>
+        </div>
+      `).join('');
+
+      // Features
+      document.getElementById('featuresList').innerHTML = currentVehicle.features.map(f =>
+        `<span class="feature-tag">✓ ${f}</span>`
+      ).join('');
+
+      // CO₂ stats
+      const co2Observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(document.getElementById('co2Stat'), currentVehicle.co2Saved, 2000);
+            animateCounter(document.getElementById('treeStat'), Math.round(currentVehicle.co2Saved / 22), 2000);
+            co2Observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      co2Observer.observe(document.getElementById('co2Section'));
+
+      ScrollReveal.init();
+    }
+
+    function switchImage(index, thumbEl) {
+      const mainImg = document.getElementById('mainImg');
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.src = currentVehicle.gallery[index];
+        mainImg.style.opacity = '1';
+      }, 200);
+
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      if (thumbEl) thumbEl.classList.add('active');
+    }
+
+    function selectVariant(index) {
+      selectedVariantIndex = index;
+      const variant = currentVehicle.variants[index];
+      document.getElementById('detailPrice').textContent = formatPrice(variant.price);
+      document.querySelectorAll('.variant-option').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+    }
+
+    function updateFavButton() {
+      const btn = document.getElementById('favDetailBtn');
+      const isFav = Favorites.isFavorite(currentVehicle.id);
+      btn.innerHTML = isFav ? '❤️ Favorited' : '🤍 Favorite';
+      btn.className = isFav ? 'btn btn-primary btn-lg' : 'btn btn-secondary btn-lg';
+    }
+
+    initDetailPage();
+
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('pageLoader').classList.add('fade-out'), 300);
+    });
+  </script>
+</body>
+</html>

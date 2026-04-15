@@ -1,0 +1,196 @@
+[
+  {
+    "id": "volt-apex",
+    "name": "Volt Apex",
+    "brand": "VoltDrive",
+    "type": "Sedan",
+    "year": 2026,
+    "price": 42990,
+    "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&q=80",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 380,
+      "battery": "75 kWh",
+      "charging": "30 min (10-80%)",
+      "topSpeed": 210,
+      "acceleration": "4.2s (0-100 km/h)",
+      "motor": "Dual Motor AWD",
+      "seats": 5,
+      "cargo": "540L"
+    },
+    "variants": [
+      { "name": "Standard Range", "price": 42990, "range": 320 },
+      { "name": "Long Range", "price": 49990, "range": 380 },
+      { "name": "Performance", "price": 56990, "range": 350 }
+    ],
+    "features": ["Autopilot", "Panoramic Roof", "Premium Audio", "Wireless Charging", "OTA Updates"],
+    "description": "The Volt Apex redefines electric luxury sedans with its cutting-edge technology, breathtaking design, and unmatched performance. Every detail has been meticulously crafted for the modern driver.",
+    "co2Saved": 4200,
+    "rating": 4.8
+  },
+  {
+    "id": "terra-x",
+    "name": "Terra X",
+    "brand": "VoltDrive",
+    "type": "SUV",
+    "year": 2026,
+    "price": 54990,
+    "image": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=1200&q=80",
+      "https://images.unsplash.com/photo-1606611013016-969c19ba27d5?w=1200&q=80",
+      "https://images.unsplash.com/photo-1617886322168-72b886573c35?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 450,
+      "battery": "100 kWh",
+      "charging": "35 min (10-80%)",
+      "topSpeed": 200,
+      "acceleration": "4.8s (0-100 km/h)",
+      "motor": "Tri-Motor AWD",
+      "seats": 7,
+      "cargo": "780L"
+    },
+    "variants": [
+      { "name": "Standard Range", "price": 54990, "range": 380 },
+      { "name": "Long Range", "price": 62990, "range": 450 },
+      { "name": "Performance", "price": 69990, "range": 420 }
+    ],
+    "features": ["Autopilot", "Air Suspension", "7-Seat Config", "Tow Package", "Camp Mode"],
+    "description": "Born for adventure. The Terra X combines rugged SUV capability with zero-emission luxury, seating up to 7 passengers in supreme comfort while conquering any terrain.",
+    "co2Saved": 5100,
+    "rating": 4.7
+  },
+  {
+    "id": "pulse-gt",
+    "name": "Pulse GT",
+    "brand": "VoltDrive",
+    "type": "Sports",
+    "year": 2026,
+    "price": 79990,
+    "image": "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=1200&q=80",
+      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=80",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 310,
+      "battery": "85 kWh",
+      "charging": "25 min (10-80%)",
+      "topSpeed": 280,
+      "acceleration": "2.9s (0-100 km/h)",
+      "motor": "Quad Motor AWD",
+      "seats": 2,
+      "cargo": "320L"
+    },
+    "variants": [
+      { "name": "GT", "price": 79990, "range": 310 },
+      { "name": "GT Performance", "price": 94990, "range": 290 }
+    ],
+    "features": ["Track Mode", "Carbon Ceramic Brakes", "Active Aero", "Launch Control", "Race Telemetry"],
+    "description": "Pure electric adrenaline. The Pulse GT delivers hypercar-level performance with zero emissions, sprinting 0-100 km/h in under 3 seconds while turning heads at every corner.",
+    "co2Saved": 3800,
+    "rating": 4.9
+  },
+  {
+    "id": "nova-compact",
+    "name": "Nova Compact",
+    "brand": "VoltDrive",
+    "type": "Hatchback",
+    "year": 2026,
+    "price": 29990,
+    "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1200&q=80",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80",
+      "https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 280,
+      "battery": "55 kWh",
+      "charging": "25 min (10-80%)",
+      "topSpeed": 180,
+      "acceleration": "5.8s (0-100 km/h)",
+      "motor": "Single Motor FWD",
+      "seats": 5,
+      "cargo": "420L"
+    },
+    "variants": [
+      { "name": "City", "price": 29990, "range": 240 },
+      { "name": "Long Range", "price": 34990, "range": 280 }
+    ],
+    "features": ["Smart Parking", "360° Camera", "V2L Charging", "Digital Key", "Eco Mode Plus"],
+    "description": "City driving reimagined. The Nova Compact brings premium EV technology to an accessible price point, perfect for urban adventurers who refuse to compromise on style or sustainability.",
+    "co2Saved": 3200,
+    "rating": 4.6
+  },
+  {
+    "id": "horizon-van",
+    "name": "Horizon Van",
+    "brand": "VoltDrive",
+    "type": "Van",
+    "year": 2026,
+    "price": 48990,
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1200&q=80",
+      "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 360,
+      "battery": "90 kWh",
+      "charging": "40 min (10-80%)",
+      "topSpeed": 170,
+      "acceleration": "6.5s (0-100 km/h)",
+      "motor": "Dual Motor AWD",
+      "seats": 8,
+      "cargo": "1200L"
+    },
+    "variants": [
+      { "name": "Passenger", "price": 48990, "range": 320 },
+      { "name": "Long Range", "price": 55990, "range": 360 },
+      { "name": "Camper Edition", "price": 62990, "range": 340 }
+    ],
+    "features": ["Pop-up Roof", "Camp Kitchen", "Solar Panels", "Swivel Seats", "Off-Grid Mode"],
+    "description": "Freedom has no emissions. The Horizon Van is the ultimate electric adventure vehicle, with innovative camp-ready features and space for the whole family to explore without limits.",
+    "co2Saved": 4800,
+    "rating": 4.5
+  },
+  {
+    "id": "arc-roadster",
+    "name": "Arc Roadster",
+    "brand": "VoltDrive",
+    "type": "Sports",
+    "year": 2026,
+    "price": 112990,
+    "image": "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=80",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80",
+      "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=1200&q=80"
+    ],
+    "specs": {
+      "range": 520,
+      "battery": "120 kWh",
+      "charging": "20 min (10-80%)",
+      "topSpeed": 320,
+      "acceleration": "1.9s (0-100 km/h)",
+      "motor": "Quad Motor AWD",
+      "seats": 2,
+      "cargo": "180L"
+    },
+    "variants": [
+      { "name": "Founders Edition", "price": 112990, "range": 520 }
+    ],
+    "features": ["Removable Glass Top", "Active Aero", "Carbon Fiber Body", "AI Driving Assistant", "Torque Vectoring"],
+    "description": "The pinnacle of electric performance. The Arc Roadster shatters every expectation with record-breaking acceleration, a stunning convertible design, and over 500 km of pure electric range.",
+    "co2Saved": 5500,
+    "rating": 5.0
+  }
+]

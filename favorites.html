@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Favorites — VoltDrive</title>
+  <meta name="description" content="View your saved VoltDrive electric vehicles. Compare specs and book test drives for your favorites." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='16' fill='%230ea5e9'/><path d='M22 10L14 20h6l-2 8 8-12h-6l2-6z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"><div class="loader-spinner"></div></div>
+  <div id="navbarRoot"></div>
+
+  <main class="page-content" style="padding-top: calc(var(--nav-height) + var(--sp-8));">
+
+    <section class="section" style="padding-top: var(--sp-8);">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="overline">Your Collection</div>
+          <h1 style="font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));">Saved Vehicles</h1>
+          <p>Your handpicked favorites, saved for easy access. Compare, explore, and book your dream ride.</p>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div class="vehicles-grid" id="favoritesGrid"></div>
+
+        <!-- Empty State -->
+        <div id="favoritesEmpty" style="display: none;">
+          <div class="favorites-empty">
+            <div class="empty-icon">💚</div>
+            <h2>No Favorites Yet</h2>
+            <p>You haven't saved any vehicles yet. Browse our collection and tap the heart icon to save your favorites.</p>
+            <a href="vehicles.html" class="btn btn-primary btn-lg">Explore Vehicles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footerRoot"></div>
+  <div id="backToTopRoot"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('navbarRoot').innerHTML = renderNavbar('favorites');
+    document.getElementById('footerRoot').innerHTML = renderFooter();
+    document.getElementById('backToTopRoot').innerHTML = renderBackToTop();
+
+    async function renderFavoritesPage() {
+      const vehicles = await fetchVehicles();
+      vehiclesData = vehicles;
+      const favIds = Favorites.getAll();
+      const favVehicles = vehicles.filter(v => favIds.includes(v.id));
+
+      const grid = document.getElementById('favoritesGrid');
+      const empty = document.getElementById('favoritesEmpty');
+
+      if (favVehicles.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = '';
+      } else {
+        empty.style.display = 'none';
+        grid.innerHTML = favVehicles.map(v => renderVehicleCard(v)).join('');
+      }
+
+      ScrollReveal.init();
+      Favorites.updateBadge();
+    }
+
+    renderFavoritesPage();
+
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('pageLoader').classList.add('fade-out'), 300);
+    });
+  </script>
+</body>
+</html>

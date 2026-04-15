@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltDrive — The Future of Electric Driving</title>
+  <meta name="description" content="Discover VoltDrive's lineup of premium electric vehicles. Zero emissions, maximum performance, and cutting-edge technology for a sustainable future." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='16' fill='%230ea5e9'/><path d='M22 10L14 20h6l-2 8 8-12h-6l2-6z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Navigation -->
+  <div id="navbarRoot"></div>
+
+  <!-- Page Content -->
+  <main class="page-content" id="pageContent">
+
+    <!-- ═══════ HERO ═══════ -->
+    <section class="hero" id="hero" aria-label="Hero section">
+      <div class="hero-grid"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Now Available — 2026 Models
+          </div>
+
+          <h1>
+            Drive The
+            <span class="gradient-text">Electric</span>
+            Revolution
+          </h1>
+
+          <p class="hero-description">
+            Experience next-generation electric vehicles with unmatched range, breathtaking performance, 
+            and zero compromise. Welcome to the future of driving.
+          </p>
+
+          <div class="hero-actions">
+            <a href="vehicles.html" class="btn btn-primary btn-lg">
+              ⚡ Explore Vehicles
+            </a>
+            <button class="btn btn-secondary btn-lg" onclick="openTestDriveModal()">
+              🚗 Book Test Drive
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="stat-value" id="statRange">0</div>
+              <div class="stat-label">km Max Range</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-value" id="statSpeed">0</div>
+              <div class="stat-label">sec 0-100 km/h</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-value" id="statModels">0</div>
+              <div class="stat-label">Models Available</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+          <div class="hero-image-wrapper">
+            <img 
+              src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80" 
+              alt="VoltDrive electric vehicle — sleek, modern design" 
+              width="800" height="500"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ HIGHLIGHTS ═══════ -->
+    <section class="highlights" id="highlights" aria-label="Why choose electric">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="overline">Why Go Electric?</div>
+          <h2>The Smarter Way to Drive</h2>
+          <p>Three pillars that define the VoltDrive experience — sustainability, savings, and pure performance.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-card reveal reveal-delay-1">
+            <div class="highlight-icon">🌿</div>
+            <h3>Eco-Friendly</h3>
+            <p>Zero direct emissions. Every VoltDrive on the road prevents over 4 tonnes of CO₂ per year, protecting the planet for future generations.</p>
+          </div>
+          <div class="highlight-card reveal reveal-delay-2">
+            <div class="highlight-icon">💰</div>
+            <h3>Massive Savings</h3>
+            <p>Save up to 70% on fuel and 40% on maintenance. Electric motors have fewer moving parts — meaning lower running costs you'll notice every month.</p>
+          </div>
+          <div class="highlight-card reveal reveal-delay-3">
+            <div class="highlight-icon">🚀</div>
+            <h3>Instant Performance</h3>
+            <p>Electric torque is instantaneous. Experience 0-100 km/h in under 3 seconds with whisper-quiet acceleration that puts supercars to shame.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ FEATURED CAROUSEL ═══════ -->
+    <section class="section carousel-section" id="featured" aria-label="Featured vehicles">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="overline">Our Fleet</div>
+          <h2>Featured Vehicles</h2>
+          <p>Explore our handpicked collection of premium electric vehicles crafted for every lifestyle.</p>
+        </div>
+
+        <div class="carousel-wrapper reveal">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Vehicles injected by JS -->
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="carouselPrev" aria-label="Previous vehicle">←</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-btn" id="carouselNext" aria-label="Next vehicle">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ ANIMATED STATS ═══════ -->
+    <section class="stats-section" id="impactStats" aria-label="Environmental impact">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: var(--sp-10);">
+          <div class="overline" style="color: var(--clr-primary-light);">Our Impact</div>
+          <h2 style="color: #fff;">Driving Towards a Cleaner Future</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-block reveal reveal-delay-1">
+            <div class="stat-number" data-target="26400" data-suffix="">0</div>
+            <div class="stat-label">Tonnes CO₂ Saved</div>
+          </div>
+          <div class="stat-block reveal reveal-delay-2">
+            <div class="stat-number" data-target="12500" data-suffix="+">0</div>
+            <div class="stat-label">Vehicles Delivered</div>
+          </div>
+          <div class="stat-block reveal reveal-delay-3">
+            <div class="stat-number" data-target="48" data-suffix="">0</div>
+            <div class="stat-label">Countries Served</div>
+          </div>
+          <div class="stat-block reveal reveal-delay-4">
+            <div class="stat-number" data-target="99" data-suffix="%">0</div>
+            <div class="stat-label">Customer Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ CTA SECTION ═══════ -->
+    <section class="section" id="cta" aria-label="Call to action" style="text-align: center;">
+      <div class="container reveal">
+        <div class="section-header" style="margin-bottom: var(--sp-8);">
+          <div class="overline">Ready to Go Electric?</div>
+          <h2>Your Journey Starts Here</h2>
+          <p>Join thousands of drivers who have already made the switch. Feel the future — book your test drive today.</p>
+        </div>
+        <div style="display:flex; gap:var(--sp-4); justify-content:center; flex-wrap:wrap;">
+          <a href="vehicles.html" class="btn btn-primary btn-lg">Browse All Vehicles</a>
+          <button class="btn btn-outline btn-lg" onclick="openTestDriveModal()">Book a Test Drive</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footerRoot"></div>
+
+  <!-- Back to Top -->
+  <div id="backToTopRoot"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // ─── Render shared components ───
+    document.getElementById('navbarRoot').innerHTML = renderNavbar('home');
+    document.getElementById('footerRoot').innerHTML = renderFooter();
+    document.getElementById('backToTopRoot').innerHTML = renderBackToTop();
+
+    // ─── Hero particles ───
+    (function generateParticles() {
+      const container = document.getElementById('heroParticles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 15 + 's';
+        p.style.animationDuration = (10 + Math.random() * 10) + 's';
+        p.style.width = (2 + Math.random() * 4) + 'px';
+        p.style.height = p.style.width;
+        container.appendChild(p);
+      }
+    })();
+
+    // ─── Hero stat counters ───
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(document.getElementById('statRange'), 520, 2000, '+');
+          animateCounter(document.getElementById('statSpeed'), 1.9, 2000, '');
+          animateCounter(document.getElementById('statModels'), 6, 1500);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statObserver.observe(document.getElementById('hero'));
+
+    // ─── Impact stats counters ───
+    const impactObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.stat-number').forEach(el => {
+            const target = parseInt(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            animateCounter(el, target, 2000, suffix);
+          });
+          impactObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    impactObserver.observe(document.getElementById('impactStats'));
+
+    // ─── Carousel ───
+    let carouselIndex = 0;
+    let carouselVehicles = [];
+
+    async function initCarousel() {
+      carouselVehicles = await fetchVehicles();
+      vehiclesData = carouselVehicles;
+      const track = document.getElementById('carouselTrack');
+      track.innerHTML = carouselVehicles.map(v => renderVehicleCard(v)).join('');
+
+      // Create dots
+      const dotsContainer = document.getElementById('carouselDots');
+      const visibleCards = window.innerWidth > 768 ? 3 : 1;
+      const totalDots = Math.max(1, carouselVehicles.length - visibleCards + 1);
+      for (let i = 0; i < totalDots; i++) {
+        const dot = document.createElement('div');
+        dot.className = `dot ${i === 0 ? 'active' : ''}`;
+        dot.onclick = () => moveCarousel(i);
+        dotsContainer.appendChild(dot);
+      }
+
+      document.getElementById('carouselPrev').addEventListener('click', () => {
+        moveCarousel(carouselIndex - 1);
+      });
+      document.getElementById('carouselNext').addEventListener('click', () => {
+        moveCarousel(carouselIndex + 1);
+      });
+
+      ScrollReveal.init();
+    }
+
+    function moveCarousel(index) {
+      const track = document.getElementById('carouselTrack');
+      const cards = track.querySelectorAll('.vehicle-card');
+      if (!cards.length) return;
+
+      const cardWidth = cards[0].offsetWidth + 24; // gap
+      const visibleCards = window.innerWidth > 768 ? 3 : 1;
+      const maxIndex = Math.max(0, cards.length - visibleCards);
+
+      carouselIndex = Math.max(0, Math.min(index, maxIndex));
+      track.style.transform = `translateX(-${carouselIndex * cardWidth}px)`;
+
+      // Update dots
+      document.querySelectorAll('#carouselDots .dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === carouselIndex);
+      });
+    }
+
+    initCarousel();
+
+    // ─── Page loader ───
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('fade-out');
+      }, 300);
+    });
+  </script>
+</body>
+</html>
